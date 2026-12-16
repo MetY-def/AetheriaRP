@@ -115,76 +115,35 @@
       .panel { padding:25px; }
     }
 
-    .snow-layer { position:fixed; inset:0; z-index:19; overflow:hidden; pointer-events:none; }
-    .snowflake { position:absolute; top:-12vh; left:var(--x); width:var(--size); height:var(--size);
-      border-radius:50%; background:rgba(255,255,255,var(--opacity)); filter:blur(var(--blur));
-      box-shadow:0 0 7px rgba(255,255,255,.25); animation:snow-fall var(--duration) linear var(--delay) infinite; }
-    @keyframes snow-fall {
-      0% { transform:translate3d(0,-12vh,0); }
-      100% { transform:translate3d(var(--drift),112vh,0); }
+    .seasonal-effects { position:fixed; inset:0; z-index:19; overflow:hidden; pointer-events:none; }
+    .season-particle { position:absolute; top:-12vh; left:var(--x); opacity:0;
+      animation:season-fall var(--duration) linear var(--delay) infinite; will-change:transform,opacity; }
+    .season-snow { width:var(--size); height:var(--size); border-radius:50%;
+      background:rgba(255,255,255,var(--alpha)); filter:blur(var(--blur));
+      box-shadow:0 0 8px rgba(255,255,255,.32); }
+    .season-petal { width:var(--size); height:calc(var(--size) * 1.45); border-radius:85% 15% 85% 15%;
+      background:linear-gradient(145deg,#fff0f7,#e9a9cf); box-shadow:0 0 8px rgba(244,177,218,.35); }
+    .season-leaf { font-size:var(--size); filter:drop-shadow(0 2px 4px rgba(0,0,0,.2)); }
+    .season-ghost { font-size:var(--size); opacity:.72; filter:hue-rotate(var(--hue)) drop-shadow(0 0 12px currentColor);
+      text-shadow:0 0 12px currentColor; }
+    .season-firefly { width:var(--size); height:var(--size); border-radius:50%; background:#c9f5a2;
+      box-shadow:0 0 8px 3px rgba(194,255,153,.55),0 0 22px rgba(194,255,153,.3); }
+    .season-sparkle { color:#f6dba2; font-size:var(--size); text-shadow:0 0 12px #f4d18c,0 0 22px #b69ae8; }
+    @keyframes season-fall {
+      0% { opacity:0; transform:translate3d(0,-12vh,0) rotate(0deg) scale(.8); }
+      10% { opacity:var(--peak,.8); }
+      88% { opacity:var(--peak,.8); }
+      100% { opacity:0; transform:translate3d(var(--drift),112vh,0) rotate(var(--spin,220deg)) scale(1.05); }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior:auto; }
       *,*:before,*:after { transition:none !important; animation:none !important; }
-      .snow-layer { display:none; }
+      .seasonal-effects { display:none; }
     }
   </style>
 </head>
 <body>
-  <div class="snow-layer" aria-hidden="true">
-<span class="snowflake" style="--x:0%;--size:2px;--opacity:0.35;--blur:0.0px;--duration:9s;--delay:0s;--drift:-35px"></span>
-<span class="snowflake" style="--x:37%;--size:4px;--opacity:0.48;--blur:0.35px;--duration:20s;--delay:-3s;--drift:-18px"></span>
-<span class="snowflake" style="--x:74%;--size:6px;--opacity:0.61;--blur:0.7px;--duration:13s;--delay:-6s;--drift:-1px"></span>
-<span class="snowflake" style="--x:11%;--size:3px;--opacity:0.74;--blur:0.0px;--duration:24s;--delay:-9s;--drift:16px"></span>
-<span class="snowflake" style="--x:48%;--size:5px;--opacity:0.87;--blur:0.35px;--duration:17s;--delay:-12s;--drift:33px"></span>
-<span class="snowflake" style="--x:85%;--size:2px;--opacity:0.45;--blur:0.7px;--duration:10s;--delay:-15s;--drift:-21px"></span>
-<span class="snowflake" style="--x:22%;--size:4px;--opacity:0.58;--blur:0.0px;--duration:21s;--delay:-18s;--drift:-4px"></span>
-<span class="snowflake" style="--x:59%;--size:6px;--opacity:0.71;--blur:0.35px;--duration:14s;--delay:-21s;--drift:13px"></span>
-<span class="snowflake" style="--x:96%;--size:3px;--opacity:0.84;--blur:0.7px;--duration:25s;--delay:-24s;--drift:30px"></span>
-<span class="snowflake" style="--x:33%;--size:5px;--opacity:0.42;--blur:0.0px;--duration:18s;--delay:-2s;--drift:-24px"></span>
-<span class="snowflake" style="--x:70%;--size:2px;--opacity:0.55;--blur:0.35px;--duration:11s;--delay:-5s;--drift:-7px"></span>
-<span class="snowflake" style="--x:7%;--size:4px;--opacity:0.68;--blur:0.7px;--duration:22s;--delay:-8s;--drift:10px"></span>
-<span class="snowflake" style="--x:44%;--size:6px;--opacity:0.81;--blur:0.0px;--duration:15s;--delay:-11s;--drift:27px"></span>
-<span class="snowflake" style="--x:81%;--size:3px;--opacity:0.39;--blur:0.35px;--duration:26s;--delay:-14s;--drift:-27px"></span>
-<span class="snowflake" style="--x:18%;--size:5px;--opacity:0.52;--blur:0.7px;--duration:19s;--delay:-17s;--drift:-10px"></span>
-<span class="snowflake" style="--x:55%;--size:2px;--opacity:0.65;--blur:0.0px;--duration:12s;--delay:-20s;--drift:7px"></span>
-<span class="snowflake" style="--x:92%;--size:4px;--opacity:0.78;--blur:0.35px;--duration:23s;--delay:-23s;--drift:24px"></span>
-<span class="snowflake" style="--x:29%;--size:6px;--opacity:0.36;--blur:0.7px;--duration:16s;--delay:-1s;--drift:-30px"></span>
-<span class="snowflake" style="--x:66%;--size:3px;--opacity:0.49;--blur:0.0px;--duration:9s;--delay:-4s;--drift:-13px"></span>
-<span class="snowflake" style="--x:3%;--size:5px;--opacity:0.62;--blur:0.35px;--duration:20s;--delay:-7s;--drift:4px"></span>
-<span class="snowflake" style="--x:40%;--size:2px;--opacity:0.75;--blur:0.7px;--duration:13s;--delay:-10s;--drift:21px"></span>
-<span class="snowflake" style="--x:77%;--size:4px;--opacity:0.88;--blur:0.0px;--duration:24s;--delay:-13s;--drift:-33px"></span>
-<span class="snowflake" style="--x:14%;--size:6px;--opacity:0.46;--blur:0.35px;--duration:17s;--delay:-16s;--drift:-16px"></span>
-<span class="snowflake" style="--x:51%;--size:3px;--opacity:0.59;--blur:0.7px;--duration:10s;--delay:-19s;--drift:1px"></span>
-<span class="snowflake" style="--x:88%;--size:5px;--opacity:0.72;--blur:0.0px;--duration:21s;--delay:-22s;--drift:18px"></span>
-<span class="snowflake" style="--x:25%;--size:2px;--opacity:0.85;--blur:0.35px;--duration:14s;--delay:0s;--drift:35px"></span>
-<span class="snowflake" style="--x:62%;--size:4px;--opacity:0.43;--blur:0.7px;--duration:25s;--delay:-3s;--drift:-19px"></span>
-<span class="snowflake" style="--x:99%;--size:6px;--opacity:0.56;--blur:0.0px;--duration:18s;--delay:-6s;--drift:-2px"></span>
-<span class="snowflake" style="--x:36%;--size:3px;--opacity:0.69;--blur:0.35px;--duration:11s;--delay:-9s;--drift:15px"></span>
-<span class="snowflake" style="--x:73%;--size:5px;--opacity:0.82;--blur:0.7px;--duration:22s;--delay:-12s;--drift:32px"></span>
-<span class="snowflake" style="--x:10%;--size:2px;--opacity:0.40;--blur:0.0px;--duration:15s;--delay:-15s;--drift:-22px"></span>
-<span class="snowflake" style="--x:47%;--size:4px;--opacity:0.53;--blur:0.35px;--duration:26s;--delay:-18s;--drift:-5px"></span>
-<span class="snowflake" style="--x:84%;--size:6px;--opacity:0.66;--blur:0.7px;--duration:19s;--delay:-21s;--drift:12px"></span>
-<span class="snowflake" style="--x:21%;--size:3px;--opacity:0.79;--blur:0.0px;--duration:12s;--delay:-24s;--drift:29px"></span>
-<span class="snowflake" style="--x:58%;--size:5px;--opacity:0.37;--blur:0.35px;--duration:23s;--delay:-2s;--drift:-25px"></span>
-<span class="snowflake" style="--x:95%;--size:2px;--opacity:0.50;--blur:0.7px;--duration:16s;--delay:-5s;--drift:-8px"></span>
-<span class="snowflake" style="--x:32%;--size:4px;--opacity:0.63;--blur:0.0px;--duration:9s;--delay:-8s;--drift:9px"></span>
-<span class="snowflake" style="--x:69%;--size:6px;--opacity:0.76;--blur:0.35px;--duration:20s;--delay:-11s;--drift:26px"></span>
-<span class="snowflake" style="--x:6%;--size:3px;--opacity:0.89;--blur:0.7px;--duration:13s;--delay:-14s;--drift:-28px"></span>
-<span class="snowflake" style="--x:43%;--size:5px;--opacity:0.47;--blur:0.0px;--duration:24s;--delay:-17s;--drift:-11px"></span>
-<span class="snowflake" style="--x:80%;--size:2px;--opacity:0.60;--blur:0.35px;--duration:17s;--delay:-20s;--drift:6px"></span>
-<span class="snowflake" style="--x:17%;--size:4px;--opacity:0.73;--blur:0.7px;--duration:10s;--delay:-23s;--drift:23px"></span>
-<span class="snowflake" style="--x:54%;--size:6px;--opacity:0.86;--blur:0.0px;--duration:21s;--delay:-1s;--drift:-31px"></span>
-<span class="snowflake" style="--x:91%;--size:3px;--opacity:0.44;--blur:0.35px;--duration:14s;--delay:-4s;--drift:-14px"></span>
-<span class="snowflake" style="--x:28%;--size:5px;--opacity:0.57;--blur:0.7px;--duration:25s;--delay:-7s;--drift:3px"></span>
-<span class="snowflake" style="--x:65%;--size:2px;--opacity:0.70;--blur:0.0px;--duration:18s;--delay:-10s;--drift:20px"></span>
-<span class="snowflake" style="--x:2%;--size:4px;--opacity:0.83;--blur:0.35px;--duration:11s;--delay:-13s;--drift:-34px"></span>
-<span class="snowflake" style="--x:39%;--size:6px;--opacity:0.41;--blur:0.7px;--duration:22s;--delay:-16s;--drift:-17px"></span>
-<span class="snowflake" style="--x:76%;--size:3px;--opacity:0.54;--blur:0.0px;--duration:15s;--delay:-19s;--drift:0px"></span>
-<span class="snowflake" style="--x:13%;--size:5px;--opacity:0.67;--blur:0.35px;--duration:26s;--delay:-22s;--drift:17px"></span>
-<span class="snowflake" style="--x:50%;--size:2px;--opacity:0.80;--blur:0.7px;--duration:19s;--delay:0s;--drift:34px"></span>
-<span class="snowflake" style="--x:87%;--size:4px;--opacity:0.38;--blur:0.0px;--duration:12s;--delay:-3s;--drift:-20px"></span>
-  </div>
+  <div class="seasonal-effects" id="seasonalEffects" aria-hidden="true"></div>
   <header class="topbar">
     <div class="wrap nav">
       <a class="brand" href="#start" aria-label="AetheriaRP Startseite"><img class="brand-logo" src="assets/aetheria-profile.webp" alt="AetheriaRP-Wappen"></a>
@@ -334,6 +293,72 @@
       nav.classList.remove('open');
       menuBtn.setAttribute('aria-expanded', 'false');
     }));
+
+    // Seasonal effects run automatically using each visitor's local calendar date.
+    (() => {
+      const layer = document.getElementById('seasonalEffects');
+      if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const now = new Date();
+      const month = now.getMonth(); // 0 = January
+      const day = now.getDate();
+      const inRange = (m, d, startM, startD, endM, endD) =>
+        (m > startM || (m === startM && d >= startD)) &&
+        (m < endM || (m === endM && d <= endD));
+
+      let effect = null;
+      if (month === 11 || month === 0) effect = 'snow';                  // 01 Dec – 31 Jan
+      else if (inRange(month, day, 2, 1, 3, 30)) effect = 'blossoms';    // 01 Mar – 30 Apr
+      else if (month === 9) effect = 'halloween';                       // 01 Oct – 31 Oct
+      else if (month >= 8 && month <= 10) effect = 'leaves';             // Sep – Nov
+      else if (month >= 5 && month <= 7) effect = 'fireflies';           // Jun – Aug
+
+      const addParticle = (kind, content, i, total) => {
+        const node = document.createElement('span');
+        node.className = `season-particle season-${kind}`;
+        if (content) node.textContent = content;
+        const size = kind === 'ghost' ? (22 + Math.random() * 25) :
+                     kind === 'leaf' ? (17 + Math.random() * 17) :
+                     kind === 'sparkle' ? (12 + Math.random() * 12) :
+                     (3 + Math.random() * 5);
+        const vars = {
+          '--x': `${Math.random() * 100}%`,
+          '--size': `${size}px`,
+          '--duration': `${kind === 'ghost' ? 13 + Math.random() * 17 : 9 + Math.random() * 19}s`,
+          '--delay': `${-Math.random() * 22}s`,
+          '--drift': `${-75 + Math.random() * 150}px`,
+          '--spin': `${-260 + Math.random() * 520}deg`,
+          '--peak': `${kind === 'ghost' ? .35 + Math.random() * .35 : .35 + Math.random() * .5}`,
+          '--alpha': `${.45 + Math.random() * .5}`,
+          '--blur': `${Math.random() * 1.1}px`,
+          '--hue': `${Math.floor(Math.random() * 330)}deg`
+        };
+        Object.entries(vars).forEach(([key, value]) => node.style.setProperty(key, value));
+        layer.appendChild(node);
+      };
+
+      if (effect === 'snow') {
+        for (let i = 0; i < 58; i++) addParticle('snow', '', i, 58);
+      } else if (effect === 'blossoms') {
+        for (let i = 0; i < 28; i++) addParticle('petal', '', i, 28);
+      } else if (effect === 'halloween') {
+        for (let i = 0; i < 24; i++) addParticle('leaf', ['🍂','🍁'][i % 2], i, 24);
+        for (let i = 0; i < 13; i++) addParticle('ghost', '👻', i, 13);
+      } else if (effect === 'leaves') {
+        for (let i = 0; i < 34; i++) addParticle('leaf', ['🍂','🍁','🍃'][i % 3], i, 34);
+      } else if (effect === 'fireflies') {
+        for (let i = 0; i < 34; i++) addParticle('firefly', '', i, 34);
+      }
+
+      // A short festive sparkle layer accompanies the winter snow before Christmas.
+      if (month === 11 && day <= 24) {
+        for (let i = 0; i < 16; i++) addParticle('sparkle', '✦', i, 16);
+      }
+      // A little New Year's shimmer on 31 December.
+      if (month === 11 && day === 31) {
+        for (let i = 0; i < 28; i++) addParticle('sparkle', ['✦','✧','✨'][i % 3], i, 28);
+      }
+    })();
   </script>
 </body>
 </html>
