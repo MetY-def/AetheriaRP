@@ -125,37 +125,14 @@
       section { padding:70px 0; }
       .panel { padding:25px; }
     }
-
-    .seasonal-effects { position:fixed; inset:0; z-index:19; overflow:hidden; pointer-events:none; }
-    .season-particle { position:absolute; top:-12vh; left:var(--x); opacity:0;
-      animation:season-fall var(--duration) linear var(--delay) infinite; will-change:transform,opacity; }
-    .season-snow { width:var(--size); height:var(--size); border-radius:50%;
-      background:rgba(255,255,255,var(--alpha)); filter:blur(var(--blur));
-      box-shadow:0 0 8px rgba(255,255,255,.32); }
-    .season-petal { width:var(--size); height:calc(var(--size) * 1.45); border-radius:85% 15% 85% 15%;
-      background:linear-gradient(145deg,#fff0f7,#e9a9cf); box-shadow:0 0 8px rgba(244,177,218,.35); }
-    .season-leaf { font-size:var(--size); filter:drop-shadow(0 2px 4px rgba(0,0,0,.2)); }
-    .season-ghost { font-size:var(--size); opacity:.72; filter:hue-rotate(var(--hue)) drop-shadow(0 0 12px currentColor);
-      text-shadow:0 0 12px currentColor; }
-    .season-firefly { width:var(--size); height:var(--size); border-radius:50%; background:#c9f5a2;
-      box-shadow:0 0 8px 3px rgba(194,255,153,.55),0 0 22px rgba(194,255,153,.3); }
-    .season-sparkle { color:#f6dba2; font-size:var(--size); text-shadow:0 0 12px #f4d18c,0 0 22px #b69ae8; }
-    @keyframes season-fall {
-      0% { opacity:0; transform:translate3d(0,-12vh,0) rotate(0deg) scale(.8); }
-      10% { opacity:var(--peak,.8); }
-      88% { opacity:var(--peak,.8); }
-      100% { opacity:0; transform:translate3d(var(--drift),112vh,0) rotate(var(--spin,220deg)) scale(1.05); }
-    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior:auto; }
       *,*:before,*:after { transition:none !important; animation:none !important; }
-      .seasonal-effects { display:none; }
     }
   </style>
 </head>
 <body>
-  <div class="seasonal-effects" id="seasonalEffects" aria-hidden="true"></div>
-  <header class="topbar">
+<header class="topbar">
     <div class="wrap nav">
       <a class="brand" href="#start" aria-label="AetheriaRP Startseite"><img class="brand-logo" src="assets/aetheria-profile.webp" alt="AetheriaRP-Wappen"></a>
       <nav class="links" id="navlinks" aria-label="Hauptnavigation">
@@ -316,72 +293,7 @@
       nav.classList.remove('open');
       menuBtn.setAttribute('aria-expanded', 'false');
     }));
-
-    // Seasonal effects run automatically using each visitor's local calendar date.
-    (() => {
-      const layer = document.getElementById('seasonalEffects');
-      if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-      const now = new Date();
-      const month = now.getMonth(); // 0 = January
-      const day = now.getDate();
-      const inRange = (m, d, startM, startD, endM, endD) =>
-        (m > startM || (m === startM && d >= startD)) &&
-        (m < endM || (m === endM && d <= endD));
-
-      let effect = null;
-      if (month === 11 || month === 0) effect = 'snow';                  // 01 Dec – 31 Jan
-      else if (inRange(month, day, 2, 1, 3, 30)) effect = 'blossoms';    // 01 Mar – 30 Apr
-      else if (month === 9) effect = 'halloween';                       // 01 Oct – 31 Oct
-      else if (month >= 8 && month <= 10) effect = 'leaves';             // Sep – Nov
-      else if (month >= 5 && month <= 7) effect = 'fireflies';           // Jun – Aug
-
-      const addParticle = (kind, content, i, total) => {
-        const node = document.createElement('span');
-        node.className = `season-particle season-${kind}`;
-        if (content) node.textContent = content;
-        const size = kind === 'ghost' ? (22 + Math.random() * 25) :
-                     kind === 'leaf' ? (17 + Math.random() * 17) :
-                     kind === 'sparkle' ? (12 + Math.random() * 12) :
-                     (3 + Math.random() * 5);
-        const vars = {
-          '--x': `${Math.random() * 100}%`,
-          '--size': `${size}px`,
-          '--duration': `${kind === 'ghost' ? 13 + Math.random() * 17 : 9 + Math.random() * 19}s`,
-          '--delay': `${-Math.random() * 22}s`,
-          '--drift': `${-75 + Math.random() * 150}px`,
-          '--spin': `${-260 + Math.random() * 520}deg`,
-          '--peak': `${kind === 'ghost' ? .35 + Math.random() * .35 : .35 + Math.random() * .5}`,
-          '--alpha': `${.45 + Math.random() * .5}`,
-          '--blur': `${Math.random() * 1.1}px`,
-          '--hue': `${Math.floor(Math.random() * 330)}deg`
-        };
-        Object.entries(vars).forEach(([key, value]) => node.style.setProperty(key, value));
-        layer.appendChild(node);
-      };
-
-      if (effect === 'snow') {
-        for (let i = 0; i < 58; i++) addParticle('snow', '', i, 58);
-      } else if (effect === 'blossoms') {
-        for (let i = 0; i < 28; i++) addParticle('petal', '', i, 28);
-      } else if (effect === 'halloween') {
-        for (let i = 0; i < 24; i++) addParticle('leaf', ['🍂','🍁'][i % 2], i, 24);
-        for (let i = 0; i < 13; i++) addParticle('ghost', '👻', i, 13);
-      } else if (effect === 'leaves') {
-        for (let i = 0; i < 34; i++) addParticle('leaf', ['🍂','🍁','🍃'][i % 3], i, 34);
-      } else if (effect === 'fireflies') {
-        for (let i = 0; i < 34; i++) addParticle('firefly', '', i, 34);
-      }
-
-      // A short festive sparkle layer accompanies the winter snow before Christmas.
-      if (month === 11 && day <= 24) {
-        for (let i = 0; i < 16; i++) addParticle('sparkle', '✦', i, 16);
-      }
-      // A little New Year's shimmer on 31 December.
-      if (month === 11 && day === 31) {
-        for (let i = 0; i < 28; i++) addParticle('sparkle', ['✦','✧','✨'][i % 3], i, 28);
-      }
-    })();
   </script>
+  <script src="scripts/AetheriaRP-Seasonal-Effects.js" defer></script>
 </body>
 </html>
